@@ -1,8 +1,8 @@
 @chapter{Funkcije}
 
-@p Pojam funkcije u Haskel jeziku ima izvesne sličnosti sa pojmom funkcije u imperativnim jezicima poput @em{C}-a ili Jave, ali izvesne razlike. Dok se u navedenim jezicima funkcija shvata kao niz instrukcija koje je potrebno izvršiti, u Haskelu funkcija predstavlja pravilnost po kojoj se od neke vrednosti dobija druga vrednost. Drugim rečima u Haskelu funkcije predstavljaju transformacije vrednosti. Ovo shvatanje se podudara sa matematičkom definicijom funkcije.
+@p Pojam funkcije u Haskel jeziku ima izvesne sličnosti sa pojmom funkcije u imperativnim jezicima poput @em{C}-a ili Jave, ali i izvesne razlike. Dok se u navedenim jezicima funkcija shvata kao niz instrukcija koje je potrebno izvršiti, u Haskelu funkcija predstavlja pravilnost po kojoj se od neke vrednosti dobija druga vrednost. Drugim rečima, u Haskelu funkcije predstavljaju transformacije vrednosti. Ovo shvatanje se podudara sa matematičkom definicijom funkcije.
 
-@p Takođe, dok je u imperativnim jezicima pojam funkcije razdvojen od pojma podatka (te je teško ili nemoguće vršiti sa funkcijama ono što je moguće vršiti sa podacima), u Haskelu je granica između ova dva pojma mnogo tanja. U Haskelu, svaka funkcija je samo jedna vrednost koja je sadržana u odgovarajućem tipu. I kao što vrednosti tipa @code{Int} mogu transformisati sa odgovarajućim funkcijama, ili vrednosti tipa @code{Bool} sa logičkim operacijama i funkcijama, tako se i funkcije mogu transformisati sa odgovarajućim funkcijama...
+@p Takođe, dok je u imperativnim jezicima pojam funkcije razdvojen od pojma podatka (te je teško ili nemoguće vršiti sa funkcijama ono što je moguće vršiti sa podacima), u Haskelu je granica između ova dva pojma mnogo tanja. U Haskelu, svaka funkcija je samo jedna vrednost koja je sadržana u odgovarajućem tipu. I kao što vrednosti tipa @code{Int} mogu se transformisati sa odgovarajućim funkcijama, ili vrednosti tipa @code{Bool} sa logičkim operacijama i funkcijama, tako se i funkcije mogu transformisati sa odgovarajućim funkcijama...
 
 @section{Pojam funkcije i tip funkcije}
 
@@ -13,7 +13,7 @@
 @p Dve funkcije @m{f_1} i @m{f_2} smatramo za jednake ako imaju isti domen, isti kodomen, i ako je @m{f_1(x) = f_2(x)} za svako @m{x} iz domena funkcije.
 
 @example{
-@p Neka je @m{\mathbb N = \{0, 1, 2, \dots\}} skup prirodnih brojeva. Funkcija @m{s\colon \mathbb N \to \mathbb N} definisana sa izrazom @m{s(x)=x + 1} svakom prirodnom broju pridružuje naredni prirodni broj tj. važi @m{s(0)=1}, @m{s(1)=2}, @m{s(2)=3} itd... Domen i kodomen ove funkcije je skup prirodnih brojeva @m{\mathbb N}.
+@p Neka je @m{\mathbb N = \{0, 1, 2, \dots\}} skup prirodnih brojeva. Funkcija @m{s\colon \mathbb N \to \mathbb N} definisana sa izrazom @m{s(x)=x + 1} svakom prirodnom broju pridružuje naredni prirodni broj tj. važi @m{s(0)=1}, @m{s(1)=2}, @m{s(2)=3} itd... I domen i kodomen ove funkcije je skup prirodnih brojeva @m{\mathbb N}.
 
 @p Funkciju @m{s} možemo da shvatimo kao transformaciju: @m{s} transformiše broj @m{0} u broj @m{1}, broj @m{1} u broj @m{2}, itd...
 }
@@ -74,7 +74,7 @@ Matematičkom notacijom zapisano, navedeni izraz predstavlja funkciju @m{g(x) = 
 g = (\x -> (2 * x))
 }{Primer validne definicije funkcije u @pre{.hs} datoteci.}
 
-@p Nakon učitavanja navedenog koda u @em{GHCi}, možemo koristiti funkciju @code{g} i primenjivati@note{U imperativnim jezicima, češće se koristi izraz @em{pozivanje funkcije}. U funkcionalnim jezicima pravilnije je reći @em{primena funkcije na vrednost}, ali ćemo mi koristiti oba izraza.} je na neke vrednosti. Da bi funkciju primenili na vrednost potrebno je tu vrednost navesti nakon imena funkcije, razdvajajući ih razmakom:
+@p Nakon učitavanja navedenog koda u @em{GHCi}, možemo koristiti funkciju @code{g} i primenjivati@note{U imperativnim jezicima, češće se koristi izraz @em{pozivanje funkcije}. U funkcionalnim jezicima pravilnije je reći @em{primena funkcije na vrednost}, ali ćemo mi koristiti oba izraza.} je na neke vrednosti. Da bismo funkciju primenili na vrednost potrebno je tu vrednost navesti nakon imena funkcije, razdvajajući ih razmakom:
 
 @terminal{
 ghci> g 10
@@ -82,7 +82,7 @@ ghci> g 10
 }{Izraz @code{g 10} shvatamo kao @m{g(10)}. Nismo ranije napomenuli, ali dužina razmaka (dokle god je taj razmak u jednoj liniji), ne igra nikakvu ulogu.}
 }
 
-@p Svaki izraz oblika @code{m n}, gde su @code{m} i @code{n} neki izrazi, nazivamo @def{aplikacija}@note{eng. @em{application} - primena}. U Haskelu, svaka aplikacija predstavlja pokušaj primene izraza @code{m} na izraz @code{n}. Međutim, @code{m n} nema smisla ako @code{m} nije funkcija. Na primer, "primena" @code{'a' 'b'} daje grešku
+@p Svaki izraz oblika @code{m n}, gde su @code{m} i @code{n} neki izrazi, nazivamo @def{aplikacija}@note{eng. @em{application} - primena}. U Haskelu, svaka aplikacija predstavlja pokušaj primene izraza @code{m} na izraz @code{n}. Međutim, @code{m n} nema smisla ako @code{m} nije funkcija. Na primer, "primena" @code{'a' 'b'} daje grešku:
 
 @terminal{
 ghci> 'a' 'b'
@@ -100,9 +100,9 @@ ghci> 'a' 'b'
 @terminal{
 ghci> (\x -> (2 * x)) 10
 20
-}{Primena funkcije na vrednost bez prethodnog imenovanja te funkcije. Ovo ilustruje zašto se lambda funkcije nazivaju i @em{anonimne funkcije}}
+}{Primena funkcije na vrednost bez prethodnog imenovanja te funkcije. Ovo ilustruje zašto se lambda funkcije nazivaju i @em{anonimne funkcije}.}
 
-@p Izraz oblika @code{(\x -> a) b}, gde su @code{a} i @code{b} proizvoljni lambda izrazi, naziva se @def{redeks}. Redeksi zapravo predstavljaju smislene primene funkcije na vrednost.
+@p Izraz oblika @code{(\x -> a) b}, gde su @code{a} i @code{b} proizvoljni izrazi, naziva se @def{redeks}. Redeksi zapravo predstavljaju smislene primene funkcije na vrednost.
 
 @p Primer redeksa je upravo @code{(\x -> (2 * x)) 10} ali i @code{g 10} jer je @code{g} po definiciji @code{(\x -> (2 * x))}. Za razliku od izraza @code{'a' 'b'}, svaki redeks predstavlja smislenu aplikaciju funkcije na vrednost.
 
@@ -127,7 +127,7 @@ ghci> površinaKruga 5
 }
 
 @problem{
-Temperatura od @m{x} stepeni Farenhajta je jednaka temperaturi od @m{\frac{5}{9}(x - 32)} stepeni Celzijusa. Napisati funkciju @code{uCelzijuse} koja stepene Farenhajta pretvara u stepene Celzijusa. Izraziti i stepene Farenhajta preko stepena Celzijusa, i napisati funkciju @code{uFarenhajte}. Potvrditi sa obe funkcije da je @m{30^\circ \mathrm C} jednako @m{86^\circ \mathrm F}
+Temperatura od @m{x} stepeni Farenhajta je jednaka temperaturi od @m{\frac{5}{9}(x - 32)} stepeni Celzijusa. Napisati funkciju @code{uCelzijuse} koja stepene Farenhajta pretvara u stepene Celzijusa. Izraziti i stepene Farenhajta preko stepena Celzijusa, i napisati funkciju @code{uFarenhajte}. Potvrditi pomoću obe funkcije da je @m{30^\circ \mathrm C} jednako @m{86^\circ \mathrm F}.
 }
 
 @section{Beta redukcija}
@@ -147,10 +147,10 @@ Temperatura od @m{x} stepeni Farenhajta je jednaka temperaturi od @m{\frac{5}{9}
 @p Postavlja se pitanje, da li je poredak evaluacije redeksa važan? Da li bismo isti rezultat dobili i da smo prvo izvršili beta redukciju unutrašnjeg redeksa a zatim i spoljašnjeg?
 
 @example{
-@p @em{Nastavak prethodnog primera}. Beta redukcijom unutrašnjeg redeksa izraza u @ccode{(\x -> (((\y -> (y + 1)) x) * x)) 10} dobijamo izraz @ccode{(\x -> ((x + 1) * x)) 10}. Vršenjem još jedne beta redukcije dobijamo isti izraz kao malopre @ccode{((10 + 1) * 10)}. Kao što vidimo, poredak vršenja lambda redukcije nije uticao na krajnju vrednost!
+@p @em{Nastavak prethodnog primera}. Beta redukcijom unutrašnjeg redeksa izraza u @ccode{(\x -> (((\y -> (y + 1)) x) * x)) 10} dobijamo izraz @ccode{(\x -> ((x + 1) * x)) 10}. Vršenjem još jedne beta redukcije dobijamo isti izraz kao malopre @ccode{((10 + 1) * 10)}. Kao što vidimo, poredak vršenja beta redukcije nije uticao na krajnju vrednost!
 }
 
-@p Osobina da poredak vršenja beta redukcije ne utiče na krajnu vrednost je poznata kao @def{konfluentnost}. Neće za svaki izraz važiti konfluentnost, a i u slučajevima kada važi, različit poredak beta redukcije može zahtevati drastično različit broj koraka (pa samim tim i vremena potrebnog kompletnu beta redukciju). Više o tome ćemo reći kasnije...
+@p Osobina da poredak vršenja beta redukcije ne utiče na krajnju vrednost je poznata kao @def{konfluentnost}. Neće za svaki izraz važiti konfluentnost, a i u slučajevima kada važi, različit poredak beta redukcije može zahtevati drastično različit broj koraka (pa samim tim i vremena potrebnog kompletnu beta redukciju). Više o tome ćemo reći kasnije...
 
 @section{Tip funkcije}
 
@@ -191,7 +191,7 @@ ghci> h 2
 @p Naravno, razlog ove greške je taj što funkcija @code{h} "očekuje" vrednost tipa @code{[Int]} a ne @code{Int}. Domen funkcije @code{h} je @code{[Int]}, i stoga se ona može primenjivati samo na vrednosti koje poseduju ovaj tip.
 }
 
-@p Ako nije došlo do tipske greške, tada primena funkcija na neku vrednost predstavlja @def{dobro tipiziran izraz}. Pritom, ako je funkcija @code{f} tipa @code{A -> B}, a vrednost @code{v} tipa @code{A}, tada je @code{f v} predstavlja vrednost tipa @code{B}. Beta redukcijom moguće je odrediti tačnu vrednost izraza @code{f v}, ali i bez redukcije znamo da ta vrednost poseduje tip @code{B}. Prosto rečeno, primenom funkcije tipa @code{A -> B} na vrednosti tipa @code{A} "brišemo" @code{A ->} iz tipa@note{Kao što u matematici @m{f} predstavlja funkciju a @m{f(10)} konkretan broj, tako i primena funkcije @code{f :: A -> B} na vrednost @code{v :: A} predstavlja rezultat tipa @code{B}.}.
+@p Ako nije došlo do tipske greške, tada primena funkcija na neku vrednost predstavlja @def{dobro tipiziran izraz}. Pritom, ako je funkcija @code{f} tipa @code{A -> B}, a vrednost @code{v} tipa @code{A}, tada @code{f v} predstavlja vrednost tipa @code{B}. Beta redukcijom moguće je odrediti tačnu vrednost izraza @code{f v}, ali i bez redukcije znamo da ta vrednost poseduje tip @code{B}. Prosto rečeno, primenom funkcije tipa @code{A -> B} na vrednosti tipa @code{A} "brišemo" @code{A ->} iz tipa@note{Kao što u matematici @m{f} predstavlja funkciju a @m{f(10)} konkretan broj, tako i primena funkcije @code{f :: A -> B} na vrednost @code{v :: A} predstavlja rezultat tipa @code{B}.}.
 
 @problem{Deklarisati tipove funkcija iz prethodnih zadataka ove lekcije.}
 
@@ -201,7 +201,7 @@ ghci> h 2
 
 @p Do sada je prikazano kako se mogu definisati funkcije samo sa jednim parametrom, ali su u prethodnoj lekciji korišćene funkcije sa dva parametra (kao što je funkcija @code{mod} koja određuje ostatak pri deljenju ili funkcija @code{elem} koja ispituje da li se element nalazi u listi). Postavlja se pitanje kako se ovakve funkcije definišu?
 
-@p Pažljivi čitalac koji se seća sadržaja prethodne lekcije mogao je sam da konstruiše funkcije sa dva parametra. Naime, u prethodnoj sekciji smo videli kako se uređeni parovi mogu konstruisati. Prema tome, ako želimo funkciji da prosledimo dve vrednosti, dovoljno je da napišemo funkciju koja uzima jedan uređen par@note{Kada bismo znali kako da pristupimo članovima uređene trojke, četvorke itd... tada bismo na sličan način mogli da definišemo i "funkcije sa više parametra". To će biti prikazano tek u narednoj lekciji.}.
+@p Pažljivi čitalac koji se seća sadržaja prethodne lekcije mogao je sam da konstruiše funkcije sa dva parametra. Naime, u prethodnoj lekciji smo videli kako se uređeni parovi mogu konstruisati. Prema tome, ako želimo funkciji da prosledimo dve vrednosti, dovoljno je da napišemo funkciju koja uzima jedan uređen par@note{Kada bismo znali kako da pristupimo članovima uređene trojke, četvorke itd... tada bismo na sličan način mogli da definišemo i "funkcije sa više parametra". To će biti prikazano tek u narednoj lekciji.}.
 
 @codeBlock{
 ljubav :: ([Char], [Char]) -> [Char]
@@ -212,8 +212,6 @@ ljubav = (\x -> (fst x ++ " voli " ++ snd x ++ "!"))
 @terminal{
 ghci> ljubav ("Ana", "Milovana")
 "Ana voli Milovana!"
-ghci> ljubav ("Marijana", "Marijana")
-"Marijana voli Marijana!"
 }
 
 @problem{Napisati funkciju @ccode{zapreminaValjka :: (Double, Double) -> Double} koja na osnovu uređenog para visine i poluprečnika baze računa zapreminu valjka.}
@@ -279,7 +277,7 @@ primeni :: (Int -> Bool) -> ((Int, Int) -> (Bool, Bool))
 primeni = (\f -> (\par -> (f (fst par), f (snd par))))
 }
 
-@p Da bi testirali našu funkciju, definisaćemo i funkciju @code{paran :: Int -> Bool}
+@p Da bismo testirali našu funkciju, definisaćemo i funkciju @code{paran :: Int -> Bool}
 
 @ccode{
 paran = (\n -> (0 == mod n 2))
@@ -318,8 +316,8 @@ ukloni3 = (\x -> (tail (tail (tail x))))
 }
 }
 
-@problem{Za nisku kažemo da je @em{palindrom} ako se čita isto i sa levo i sa desno, npr. @code{"anavolimilovana"} jeste palindrom. Napisati funkciju @ccode{palindrom :: [Char] -> Bool} koja proverava da li je niska palindrom.}{
-@p Niske, odnosno vrednosti tipa @code{[Char]}, pripadaju klasi @code{Eq}. Zbog toga je moguće koristiti operator @code{==} za poređenje dve niske. Niska @code{s} je palindrom ako je jednaka nisci @code{reverse s}. Ovo zapažanje nas direktno dovodi do rešenja:
+@problem{Za nisku kažemo da je @em{palindrom} ako se čita isto i sleva i zdesna, npr. @code{"anavolimilovana"} jeste palindrom. Napisati funkciju @ccode{palindrom :: [Char] -> Bool} koja proverava da li je niska palindrom.}{
+@p Niske, odnosno vrednosti tipa @code{[Char]} je moguće porediti sa operatorom @code{==}. Niska @code{s} je palindrom ako je jednaka nisci @code{reverse s}. Ovo zapažanje nas direktno dovodi do rešenja:
 
 @codeBlock{
 palindrom :: [Char] -> Bool
